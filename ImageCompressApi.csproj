@@ -9,13 +9,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- PDF processing -->
-    <PackageReference Include="itext7" Version="8.0.5" />
-    <!-- Image processing -->
-    <PackageReference Include="Magick.NET-Q16-AnyCPU" Version="14.12.0" />
-    <!-- OpenAPI / Swagger -->
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.4" />
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="7.2.0" />
+    <PackageReference Include="CloudinaryDotNet" Version="1.29.3" />
+    <PackageReference Include="Imagekit" Version="6.8.0" />
+    <PackageReference Include="itext7" Version="9.8.0" />
+    <PackageReference Include="Magick.NET-Q16-AnyCPU" Version="15.1.2" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.23" />
+    <PackageReference Include="RestSharp" Version="114.1.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
   </ItemGroup>
 
 </Project>

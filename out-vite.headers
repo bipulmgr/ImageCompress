@@ -1,0 +1,8 @@
+HTTP/1.1 500 Internal Server Error
+Vary: Origin
+Content-Type: text/plain
+Date: Sat, 16 May 2026 15:55:23 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+

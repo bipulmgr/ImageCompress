@@ -1,0 +1,52 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Local development
+#   docker compose up --build
+#
+# Access:
+#   Frontend  → http://localhost:5173  (Vite dev server with HMR)
+#   Backend   → http://localhost:5067  (dotnet watch — hot reload)
+#   Swagger   → http://localhost:5067/swagger
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+  # ── Backend ─────────────────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pdftools-api-dev
+    ports:
+      - "5067:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+    volumes:
+      # Mount wwwroot so saved files survive container restarts
+      - api_wwwroot:/app/wwwroot
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  # ── Frontend (Vite dev server) ───────────────────────────────────────────────
+  frontend:
+    image: node:20-alpine
+    container_name: pdftools-frontend-dev
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:5067
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules       # anonymous volume so host node_modules don't shadow
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  api_wwwroot:

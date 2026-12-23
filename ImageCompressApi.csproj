@@ -4,15 +4,17 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ImageCompressApi</RootNamespace>
+    <AssemblyName>ImageCompressApi</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="CloudinaryDotNet" Version="1.26.0" />
-    <PackageReference Include="Imagekit" Version="4.0.1" />
+    <!-- PDF processing -->
     <PackageReference Include="itext7" Version="8.0.5" />
+    <!-- Image processing -->
     <PackageReference Include="Magick.NET-Q16-AnyCPU" Version="14.12.0" />
+    <!-- OpenAPI / Swagger -->
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.4" />
-    <PackageReference Include="RestSharp" Version="112.0.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="7.2.0" />
   </ItemGroup>
 

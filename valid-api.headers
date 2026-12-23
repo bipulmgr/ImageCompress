@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Content-Length: 8272
+Content-Type: image/png
+Date: Sat, 16 May 2026 15:58:49 GMT
+Server: Kestrel
+Content-Disposition: attachment; filename=compressed_valid.png; filename*=UTF-8''compressed_valid.png
+

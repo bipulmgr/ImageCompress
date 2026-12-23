@@ -1,0 +1,82 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Production
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# Access:
+#   App     → http://your-server  (Nginx reverse proxy on port 80)
+#   Swagger → http://your-server/swagger  (only when SHOW_SWAGGER=true)
+#
+# Environment variables (set in .env or via CI secrets):
+#   ASPNETCORE_ENVIRONMENT  default: Production
+#   SHOW_SWAGGER            default: false  — set true to expose /swagger
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+  # ── Backend ─────────────────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pdftools-api
+    expose:
+      - "8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ASPNETCORE_URLS: http://+:8080
+    volumes:
+      - api_wwwroot:/app/wwwroot
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    networks:
+      - internal
+      - proxy
+
+  # ── Frontend (built React app served by Nginx) ───────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ""        # empty = same-origin requests (routed by nginx)
+    container_name: pdftools-frontend
+    expose:
+      - "80"
+    restart: always
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - proxy
+
+  # ── Nginx reverse proxy ──────────────────────────────────────────────────────
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: pdftools-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.prod.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro      # mount TLS certs here for HTTPS
+      - nginx_cache:/var/cache/nginx
+    depends_on:
+      - api
+      - frontend
+    restart: always
+    networks:
+      - proxy
+
+volumes:
+  api_wwwroot:
+  nginx_cache:
+
+networks:
+  internal:
+    driver: bridge
+  proxy:
+    driver: bridge
